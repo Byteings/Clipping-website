@@ -1,33 +1,26 @@
-# AI Clipping Platform Website
+# AI Clipping Platform — website
 
-Website for the AI Clipping Platform - download and install the app on your desktop.
+Source for **https://byteings.github.io/Clipping-website/**, the landing and download page
+for the AI Clipping Platform.
 
-## Quick Install
-1. Open http://localhost:3000 in Chrome/Edge
-2. Click menu → "Apps" → "Install site as app"
-3. App installs to Start Menu + desktop
+## What's here
 
-## Live Demo
-- Web App: http://localhost:3000
-- API: http://localhost:8000/health
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole site — single file, no build step |
+| `.nojekyll` | Stops GitHub Pages from running Jekyll |
 
-## GitHub Repository
-- Source: https://github.com/Byteings/Clipping-App-For-Us
-- Website: https://byteings.github.io/Clipping-website/
+## Hosting
 
-## Features
-- 10-clip automatic generation from YouTube/Instagram/TikTok URLs
-- AI viral moment detection with 100-point scoring
-- Natural language AI editing assistant
-- Platform exports (TikTok/YouTube Shorts/Instagram Reels)
-- Automatic subtitles and vertical reframing (9:16)
-- Clip ranking with explanations
-- Custom clipping requirements and reusable presets
-- Batch export with organized filenames
+GitHub Pages serves this repository from `main` / root. Push to `main` and the site
+redeploys in under a minute. No build, no dependencies.
 
-## Local Development
-```bash
-cd backend && python -m uvicorn app.main:app --port 8000
-cd frontend && npm run dev
-# Then open http://localhost:3000
-```
+## Editing
+
+Open `index.html`, change it, commit, push. Colours and spacing live in the
+`:root` custom properties at the top of the `<style>` block.
+
+## Links used on the page
+
+- App source: https://github.com/Byteings/Clipping-App-For-Us
+- ZIP download: https://github.com/Byteings/Clipping-App-For-Us/archive/refs/heads/main.zip

@@ -1,103 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Clipping Platform - Download</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #0a0a0f; color: #e8e8ec; min-height: 100vh; }
-    .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
-    .header { text-align: center; padding: 3rem 0; border-bottom: 1px solid #1e1e24; }
-    .header h1 { font-size: 2.5rem; font-weight: 600; background: linear-gradient(135deg, #ff6b35, #feb42d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; }
-    .header p { color: #6b6b80; margin: 0.5rem 0 0; }
-    .card { background: #16161e; border-radius: 12px; padding: 2rem; margin: 1.5rem 0; border: 1px solid #2a2a36; }
-    .card h3 { margin: 0 0 1rem 0; font-size: 1.25rem; }
-    .download-btn { width: 100%; padding: 1rem; background: linear-gradient(135deg, #ff6b35, #feb42d); color: #0a0a0f; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 500; cursor: pointer; margin-top: 1rem; transition: transform 0.2s, box-shadow 0.2s; }
-    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3); }
-    .download-btn:active { transform: translateY(0); }
-    .method { background: #2a2a36; border-radius: 8px; padding: 1rem; margin: 0.5rem 0; }
-    .method h4 { margin: 0 0 0.5rem 0; font-size: 0.9rem; }
-    .method ul { margin: 0; padding-left: 1.5rem; }
-    .method li { font-size: 0.85rem; line-height: 1.4; }
-    .status { padding: 1rem; border-radius: 8px; margin: 1rem 0; }
-    .status.online { background: #1a2a1a; color: #a8d5a8; border: 1px solid #2a4a2a; }
-    .status.offline { background: #2a1a1a; color: #d5a8a8; border: 1px solid #4a2a2a; }
-    .links a { color: #ff6b35; text-decoration: none; }
-    .links a:hover { text-decoration: underline; }
-    .footer { text-align: center; padding: 2rem 0; color: #6b6b80; font-size: 0.85rem; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Clipping Platform — Turn long videos into 10 viral clips</title>
+<meta name="description" content="Paste a YouTube, Instagram or TikTok link and get 10 edited 9:16 clips with viral scores, captions and platform-ready exports." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%82%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#08080c;
+    --panel:#101018;
+    --panel-2:#15151f;
+    --line:#22222e;
+    --text:#eceaf0;
+    --muted:#8b8b9e;
+    --accent:#ff6b35;
+    --accent-2:#ffb347;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .glow{
+    position:fixed;inset:-20% -20% auto -20%;height:70vh;pointer-events:none;z-index:0;
+    background:radial-gradient(60% 60% at 50% 0%,rgba(255,107,53,.16),transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
+  .logo-mark{
+    width:28px;height:28px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;font-size:15px
+  }
+  nav .links{display:flex;gap:22px;font-size:14px}
+  nav a{color:var(--muted);text-decoration:none;transition:color .15s}
+  nav a:hover{color:var(--text)}
+
+  /* hero */
+  header{padding:72px 0 56px;text-align:center}
+  .pill{
+    display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--accent-2);background:rgba(255,107,53,.10);
+    border:1px solid rgba(255,107,53,.25);border-radius:999px;padding:6px 14px;margin-bottom:22px
+  }
+  h1{
+    font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.1;letter-spacing:-.03em;
+    font-weight:680;margin-bottom:18px
+  }
+  h1 .grad{
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+  }
+  .sub{color:var(--muted);font-size:1.06rem;max-width:600px;margin:0 auto 34px}
+
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 26px;border-radius:11px;font-size:.97rem;font-weight:600;
+    text-decoration:none;border:1px solid transparent;transition:transform .16s,box-shadow .16s,background .16s
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0a0a0f;
+    box-shadow:0 8px 26px rgba(255,107,53,.25)
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,107,53,.34)}
+  .btn-ghost{background:var(--panel);color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--panel-2);transform:translateY(-2px)}
+  .meta{margin-top:18px;font-size:.82rem;color:#5d5d72}
+
+  /* sections */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:8px;font-weight:650}
+  .lead{color:var(--muted);margin-bottom:32px;font-size:.95rem}
+
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;transition:border-color .18s,transform .18s
+  }
+  .card:hover{border-color:#33334a;transform:translateY(-2px)}
+  .card h3{font-size:.98rem;font-weight:620;margin-bottom:6px}
+  .card p{font-size:.88rem;color:var(--muted)}
+  .ico{font-size:19px;margin-bottom:12px;display:block}
+
+  /* steps */
+  ol.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+  ol.steps li{
+    counter-increment:s;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 20px 18px 62px;position:relative;font-size:.9rem;color:var(--muted)
+  }
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:20px;top:18px;
+    width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.3);
+    color:var(--accent-2);font-size:.8rem;font-weight:700
+  }
+  ol.steps strong{color:var(--text);font-weight:600}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:#1b1b26;border:1px solid var(--line);border-radius:5px;
+    padding:2px 6px;font-size:.82em;color:#ffc9a3
+  }
+  pre{
+    background:#12121a;border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;margin-top:10px
+  }
+  pre code{background:none;border:none;padding:0;color:#cfd0dd;font-size:.82rem;line-height:1.7}
+
+  .note{
+    background:rgba(255,179,71,.06);border:1px solid rgba(255,179,71,.22);
+    border-radius:var(--radius);padding:16px 18px;font-size:.86rem;color:#e3c69c;margin-top:22px
+  }
+  .note strong{color:#ffce8a}
+
+  footer{padding:46px 0 60px;text-align:center;color:#5d5d72;font-size:.83rem;border-top:1px solid var(--line)}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--accent-2)}
+
+  @media (max-width:600px){
+    nav .links{display:none}
+    header{padding:52px 0 44px}
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>AI Clipping Platform</h1>
-      <p>Turn long-form videos into 10 viral short-form clips</p>
-    </div>
+<div class="glow"></div>
+<div class="wrap">
 
-    <div class="card">
-      <h3>Download the App</h3>
-      <p>Get the AI Clipping Platform on your desktop</p>
-      <button class="download-btn" onclick="window.location.href='.'">
-        Install as Desktop App
-      </button>
-      <p>Or visit: <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></p>
-    </div>
-
-    <div class="card">
-      <h3>Installation Options</h3>
-      <div class="method">
-        <h4>Option 1: Install as Web App (Easiest)</h4>
-        <ul>
-          <li>Open http://localhost:3000 in Chrome/Edge</li>
-          <li>Click menu → "Apps" → "Install site as app"</li>
-          <li>App installs to Start Menu + desktop</li>
-        </ul>
-      </div>
-      <div class="method">
-        <h4>Option 2: Tauri Native .exe</h4>
-        <ul>
-          <li>Requires Rust: <code>rustup target add x86_64-pc-windows-msvc</code></li>
-          <li>Build: Open <code>src-tauri</code> folder and run <code>cargo build --release</code></li>
-          <li>Result: <code>window-app.exe</code> in <code>src-tauri/target/release/</code></li>
-        </ul>
-      </div>
-      <div class="method">
-        <h4>Option 3: Portable (No Install)</h4>
-        <ul>
-          <li>Start servers: <code>cd backend & python -m uvicorn app.main:app --port 8000</code></li>
-          <li>Open: <code>http://localhost:3000</code></li>
-          <li>Create browser shortcut to desktop</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="status online" id="status">
-      <strong>Server Status:</strong> Checking...
-    </div>
-
+  <nav>
+    <div class="logo"><span class="logo-mark">✂</span> Clipping Platform</div>
     <div class="links">
-      <a href="http://localhost:3000" target="_blank">Open Web App Now</a>
-      <span style="margin-left: 1rem;">|</span>
-      <a href="http://localhost:8000/health" target="_blank">API Status</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/Byteings/Clipping-App-For-Us" target="_blank" rel="noopener">GitHub</a>
     </div>
+  </nav>
 
-    <div class="footer">
-      AI Clipping Platform v1.0 | <a href="https://github.com/Byteings/Clipping-App-For-Us" target="_blank">GitHub Repository</a>
+  <header>
+    <span class="pill">Desktop · Windows</span>
+    <h1>One link in.<br /><span class="grad">Ten viral clips out.</span></h1>
+    <p class="sub">
+      Paste a YouTube, Instagram or TikTok URL. The platform finds the most engaging moments,
+      cuts them, scores them out of 100, reframes to 9:16 and prepares them for every platform.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/Byteings/Clipping-App-For-Us/archive/refs/heads/main.zip">
+        ↓ Download for Windows
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/Byteings/Clipping-App-For-Us" target="_blank" rel="noopener">
+        View source
+      </a>
     </div>
-  </div>
+    <p class="meta">Free &amp; open source · Source ZIP · Python + Node.js required</p>
+  </header>
 
-  <script>
-    fetch('http://localhost:8000/health')
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById('status').className = 'status online';
-        document.getElementById('status').innerHTML = '<strong>Server Status:</strong> Online';
-      })
-      .catch(() => {
-        document.getElementById('status').className = 'status offline';
-        document.getElementById('status').innerHTML = '<strong>Server Status:</strong> Offline - Start backend first';
-      });
-  </script>
+  <section>
+    <div class="grid g3">
+      <div class="card">
+        <span class="ico">🎯</span>
+        <h3>Finds the good parts</h3>
+        <p>Hook strength, emotional impact, retention and shareability scored on a 100-point scale.</p>
+      </div>
+      <div class="card">
+        <span class="ico">💬</span>
+        <h3>Edit by talking to it</h3>
+        <p>“Make clip 1 punchier”, “add captions”, “cut the silence” — the assistant actually changes the edit.</p>
+      </div>
+      <div class="card">
+        <span class="ico">📤</span>
+        <h3>Ready to post</h3>
+        <p>9:16 at 1080×1920 with per-platform profiles for TikTok, Shorts and Reels.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in four steps</h2>
+    <p class="lead">Windows 10/11. Takes about five minutes the first time.</p>
+    <ol class="steps">
+      <li>
+        <strong>Download the ZIP</strong> with the button above, then extract it somewhere permanent like <code>Documents\Clipping App</code>.
+      </li>
+      <li>
+        <strong>Install the prerequisites</strong> — Python 3.10+ from python.org and Node.js 18+ from nodejs.org. FFmpeg must be on your PATH.
+      </li>
+      <li>
+        <strong>Start both servers.</strong> Open two terminals in the extracted folder:
+        <pre><code>cd backend
+pip install -r requirements.txt
+python -m uvicorn app.main:app --port 8000</code></pre>
+        <pre><code>cd frontend
+npm install
+npm run dev</code></pre>
+      </li>
+      <li>
+        <strong>Install it as an app.</strong> Open <code>http://localhost:3000</code> in Edge or Chrome, then
+        menu → Apps → <em>Install this site as an app</em>. You get a real desktop window and a Start Menu entry.
+      </li>
+    </ol>
+    <div class="note">
+      <strong>Heads up:</strong> there is no prebuilt <code>.exe</code> yet. This is the source release — the app runs
+      locally from your machine, which is also what keeps your videos private. A packaged Tauri build is on the roadmap.
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="lead">The whole pipeline, from download to export.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Automatic transcription</h3><p>Whisper speech-to-text gives you word-level timing for captions and cut points.</p></div>
+      <div class="card"><h3>Scene-aware cutting</h3><p>OpenCV scene detection keeps cuts on real boundaries instead of mid-sentence.</p></div>
+      <div class="card"><h3>Viral intelligence scoring</h3><p>Six weighted components: hook, engagement, retention, emotion, shareability, standalone context.</p></div>
+      <div class="card"><h3>Clip ranking &amp; reasons</h3><p>Every clip ships with a score breakdown explaining why it earned its place.</p></div>
+      <div class="card"><h3>Vertical reframing</h3><p>Landscape source in, 9:16 out, with the subject kept in frame.</p></div>
+      <div class="card"><h3>Caption styles</h3><p>Multiple subtitle looks, applied automatically with platform-safe margins.</p></div>
+      <div class="card"><h3>Custom briefs</h3><p>Set target duration, content categories and editing style before generating.</p></div>
+      <div class="card"><h3>Reusable presets</h3><p>Save a look once and apply it to every project after that.</p></div>
+      <div class="card"><h3>Batch export</h3><p>Export many clips at once with tidy names like <code>Project_Clip01_TikTok.mp4</code>.</p></div>
+      <div class="card"><h3>Project history</h3><p>Everything is saved locally so you can reopen and iterate later.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <a href="https://github.com/Byteings/Clipping-App-For-Us" target="_blank" rel="noopener">Source</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Byteings/Clipping-App-For-Us/issues" target="_blank" rel="noopener">Issues</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Byteings/Clipping-website" target="_blank" rel="noopener">This site</a>
+    </p>
+    <p style="margin-top:10px">MIT licensed. Runs entirely on your machine.</p>
+  </footer>
+
+</div>
 </body>
 </html>
