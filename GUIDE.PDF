@@ -1,0 +1,67 @@
+Guide: Pushing AI Clipping Website to GitHub Pages
+
+================================================================
+STEP-BY-STEP INSTRUCTIONS
+================================================================
+
+PREREQUISITES:
+- Git for Windows installed (https://git-scm.com/download/win)
+- GitHub account logged in
+- Website files in: C:\Users\user\OneDrive\Documents\Clipping-website\
+
+STEP 1: OPEN POWERShell ADMINISTRATOR
+1. Click the Windows Start button
+2. Type "PowerShell"
+3. Right-click "Windows PowerShell" → "Run as administrator"
+4. Click "Yes" on the User Account Control prompt
+5. PowerShell window should open with "WindowsPowerShell" title
+
+STEP 2: CHANGE TO WEBSITE DIRECTORY
+5. In the PowerShell window, type the following EXACTLY and press ENTER:
+   Set-Location C:\Users\user\OneDrive\Documents\Clipping-website
+   (You should see the path change in the prompt to: C:\Users\user\OneDrive\Documents\Clipping-website)
+
+STEP 6: INITIALIZE GIT REPOSITORY
+6. Type the following and press ENTER after each line:
+   git init
+   git remote add origin https://github.com/Byteings/Clipping-website.git
+   git branch -M main
+
+STEP 7: ADD AND COMMIT FILES
+7. Type the following and press ENTER after each:
+   git add -A
+   git commit -m "Initial: AI Clipping Website"
+
+STEP 8: PUSH TO GITHUB
+8. Type the following and press ENTER:
+   git push -u origin main
+
+STEP 9: ENABLE GITHUB PAGES
+9. Go to: https://github.com/Byteings/Clipping-website
+10. Click the Settings gear icon ⚙️ (top right)
+11. Click "Pages" in the left sidebar
+11. Source: Select "main" branch → "/ (root)"
+12. Click Save
+12. Wait 10-20 seconds
+
+STEP 10: WEBSITE IS LIVE!
+12. Visit: https://byteings.github.io/Clipping-website/
+12. You should see the AI Clipping Platform download website
+12. Click "Install as Desktop App" to try the feature
+
+TROUBLESHOOTING:
+- "fatal: remote origin already exists": Just run: git remote set-url origin https://github.com/Byteings/Clipping-website.git
+- "permission denied": Make sure you're logged into GitHub in PowerShell
+- "Build failed": Ensure .nojekyll file exists (it does - 0 bytes)
+- "Access denied": Make sure you ran PowerShell as ADMINISTRATOR
+
+SUCCESS INDICATOR:
+- The URL https://byteings.github.io/Clipping-website/ loads without errors
+- You see the AI Clipping Platform download website
+- The "Install as Desktop App" button works
+
+FILES INCLUDED:
+- index.html (the download website with 3 installation options)
+- README.md (documentation)
+- .nojekyll (bypasses Jekyll processing - 0 bytes)
+- setup.bat (initialization script)
