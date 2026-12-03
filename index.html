@@ -155,14 +155,14 @@
       cuts them, scores them out of 100, reframes to 9:16 and prepares them for every platform.
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/Byteings/Clipping-App-For-Us/archive/refs/heads/main.zip">
+      <a class="btn btn-primary" href="https://github.com/Byteings/Clipping-App-For-Us/releases/download/v1.0.0/AI-Clipping-Platform-v1.0.0-win-x64.zip">
         ↓ Download for Windows
       </a>
       <a class="btn btn-ghost" href="https://github.com/Byteings/Clipping-App-For-Us" target="_blank" rel="noopener">
         View source
       </a>
     </div>
-    <p class="meta">Free &amp; open source · Source ZIP · Python + Node.js required</p>
+    <p class="meta">v1.0.0 · Windows 10/11 x64 · 155 MB · no Python or Node needed</p>
   </header>
 
   <section>
@@ -186,32 +186,27 @@
   </section>
 
   <section id="install">
-    <h2>Install in four steps</h2>
-    <p class="lead">Windows 10/11. Takes about five minutes the first time.</p>
+    <h2>Install in two steps</h2>
+    <p class="lead">It ships as a self-contained app. Nothing else to install.</p>
     <ol class="steps">
       <li>
-        <strong>Download the ZIP</strong> with the button above, then extract it somewhere permanent like <code>Documents\Clipping App</code>.
+        <strong>Download and extract</strong> the ZIP with the button above. Put the folder somewhere permanent,
+        like <code>C:\Program Files\AI Clipping Platform</code> or <code>Documents</code>.
       </li>
       <li>
-        <strong>Install the prerequisites</strong> — Python 3.10+ from python.org and Node.js 18+ from nodejs.org. FFmpeg must be on your PATH.
-      </li>
-      <li>
-        <strong>Start both servers.</strong> Open two terminals in the extracted folder:
-        <pre><code>cd backend
-pip install -r requirements.txt
-python -m uvicorn app.main:app --port 8000</code></pre>
-        <pre><code>cd frontend
-npm install
-npm run dev</code></pre>
-      </li>
-      <li>
-        <strong>Install it as an app.</strong> Open <code>http://localhost:3000</code> in Edge or Chrome, then
-        menu → Apps → <em>Install this site as an app</em>. You get a real desktop window and a Start Menu entry.
+        <strong>Run <code>AI Clipping Platform.exe</code></strong> from inside that folder. The window opens on its
+        own — no browser, no terminal. Right-click the exe → <em>Pin to Start</em> or <em>Send to → Desktop</em>
+        to keep it around.
       </li>
     </ol>
     <div class="note">
-      <strong>Heads up:</strong> there is no prebuilt <code>.exe</code> yet. This is the source release — the app runs
-      locally from your machine, which is also what keeps your videos private. A packaged Tauri build is on the roadmap.
+      <strong>SmartScreen:</strong> the build is unsigned, so Windows may show "unrecognised app". Click
+      <em>More info</em> → <em>Run anyway</em>. Every build is compiled from the public source in this repo.
+    </div>
+    <div class="note">
+      <strong>What v1.0.0 does not do yet:</strong> transcription (Whisper) is not bundled, so clips land on even
+      spacing rather than speech-aware cuts; and video download plus final <code>.mp4</code> rendering are still
+      in progress — clips currently come out as edit decisions with export settings attached.
     </div>
   </section>
 
@@ -235,6 +230,8 @@ npm run dev</code></pre>
   <footer>
     <p>
       <a href="https://github.com/Byteings/Clipping-App-For-Us" target="_blank" rel="noopener">Source</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Byteings/Clipping-App-For-Us/releases" target="_blank" rel="noopener">Releases</a>
       &nbsp;·&nbsp;
       <a href="https://github.com/Byteings/Clipping-App-For-Us/issues" target="_blank" rel="noopener">Issues</a>
       &nbsp;·&nbsp;
